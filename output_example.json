@@ -1,0 +1,216 @@
+{
+  "analyze_email_dom_normal": {
+    "status": "SAFE",
+    "risk_score": 0.31830841654523756,
+    "analysis_scope": "EMAIL_TEXT_ONLY",
+    "extracted_data": {
+      "subject": "Team meeting",
+      "body": "Hi team, our weekly project meeting is on Thursday at 10 AM.\nPlease bring your notes.",
+      "sender": "coordinator@example.com",
+      "display_name": "Project coordinator",
+      "reply_to": null,
+      "urls": [],
+      "links": [],
+      "field_status": {
+        "subject": "available",
+        "body": "available",
+        "sender": "available",
+        "display_name": "available",
+        "reply_to": "missing",
+        "urls": "missing",
+        "links": "missing"
+      }
+    },
+    "analysis": {
+      "text": {
+        "classification": "SAFE",
+        "risk_score": 0.31830841654523756,
+        "status": "analyzed",
+        "reason": null
+      },
+      "sender": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      },
+      "urls": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      }
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "analyze_email_dom_suspicious": {
+    "status": "PHISHING",
+    "risk_score": 99.77191531392312,
+    "analysis_scope": "EMAIL_TEXT_ONLY",
+    "extracted_data": {
+      "subject": "Account notification",
+      "body": "Please verify your account information. Your access will be suspended today.\n\n  \nexample.com\n\n  \nFor details see Help.",
+      "sender": "notice@example.com",
+      "display_name": "Account notifications",
+      "reply_to": "support@example.org",
+      "urls": [
+        "https://example.net/review?x=1&y=2",
+        "https://example.org/help"
+      ],
+      "links": [
+        {
+          "href": "https://example.net/review?x=1&y=2",
+          "text": "example.com"
+        },
+        {
+          "href": "https://example.org/help",
+          "text": "Help"
+        }
+      ],
+      "field_status": {
+        "subject": "available",
+        "body": "available",
+        "sender": "available",
+        "display_name": "available",
+        "reply_to": "available",
+        "urls": "available",
+        "links": "available"
+      }
+    },
+    "analysis": {
+      "text": {
+        "classification": "PHISHING",
+        "risk_score": 99.77191531392312,
+        "status": "analyzed",
+        "reason": null
+      },
+      "sender": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      },
+      "urls": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      }
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "analyze_email_data_normal": {
+    "status": "SAFE",
+    "risk_score": 0.31830841654523756,
+    "analysis_scope": "EMAIL_TEXT_ONLY",
+    "extracted_data": {
+      "subject": "Team meeting",
+      "body": "Hi team, our weekly project meeting is on Thursday at 10 AM.\nPlease bring your notes.",
+      "sender": "coordinator@example.com",
+      "display_name": "Project coordinator",
+      "reply_to": null,
+      "urls": [],
+      "links": [],
+      "field_status": {
+        "subject": "available",
+        "body": "available",
+        "sender": "available",
+        "display_name": "available",
+        "reply_to": "missing",
+        "urls": "missing",
+        "links": "missing"
+      }
+    },
+    "analysis": {
+      "text": {
+        "classification": "SAFE",
+        "risk_score": 0.31830841654523756,
+        "status": "analyzed",
+        "reason": null
+      },
+      "sender": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      },
+      "urls": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      }
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "analyze_email_data_missing_body": {
+    "status": "COULDN'T VERIFY",
+    "risk_score": null,
+    "analysis_scope": "EMAIL_TEXT_ONLY",
+    "extracted_data": {
+      "subject": "Team meeting",
+      "body": "",
+      "sender": null,
+      "display_name": null,
+      "reply_to": null,
+      "urls": [],
+      "links": [],
+      "field_status": {
+        "subject": "available",
+        "body": "missing",
+        "sender": "missing",
+        "display_name": "missing",
+        "reply_to": "missing",
+        "urls": "missing",
+        "links": "missing"
+      }
+    },
+    "analysis": {
+      "text": {
+        "classification": "COULDN'T VERIFY",
+        "risk_score": null,
+        "status": "analysis_failed",
+        "reason": "missing_email_text"
+      },
+      "sender": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      },
+      "urls": {
+        "status": "NOT_ANALYZED",
+        "risk_score": null
+      }
+    },
+    "warnings": [],
+    "errors": [
+      "missing_email_text"
+    ]
+  },
+  "analyze_text_suspicious": {
+    "classification": "PHISHING",
+    "risk_score": 99.96556105868032,
+    "status": "analyzed",
+    "reason": null
+  },
+  "extract_email_data_suspicious": {
+    "subject": "Account notification",
+    "body": "Please verify your account information. Your access will be suspended today.\n\n  \nexample.com\n\n  \nFor details see Help.",
+    "sender": "notice@example.com",
+    "display_name": "Account notifications",
+    "reply_to": "support@example.org",
+    "urls": [
+      "https://example.net/review?x=1&y=2",
+      "https://example.org/help"
+    ],
+    "links": [
+      {
+        "href": "https://example.net/review?x=1&y=2",
+        "text": "example.com"
+      },
+      {
+        "href": "https://example.org/help",
+        "text": "Help"
+      }
+    ],
+    "field_status": {
+      "subject": "available",
+      "body": "available",
+      "sender": "available",
+      "display_name": "available",
+      "reply_to": "available",
+      "urls": "available",
+      "links": "available"
+    }
+  }
+}

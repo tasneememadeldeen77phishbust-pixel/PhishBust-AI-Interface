@@ -1,0 +1,49 @@
+{
+  "analyze_email_dom_normal": {
+    "function": "analyze_email_dom",
+    "args": {
+      "dom_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<nav>Inbox</nav>\n<h2 data-email-subject>Team meeting</h2>\n<div data-email-sender>coordinator@example.com</div>\n<div data-email-display-name>Project coordinator</div>\n<pre data-email-body>Hi team, our weekly project meeting is on Thursday at 10 AM.\nPlease bring your notes.</pre>\n"
+    }
+  },
+  "analyze_email_dom_suspicious": {
+    "function": "analyze_email_dom",
+    "args": {
+      "dom_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<nav>Inbox</nav>\n<h2 data-email-subject>Account notification</h2>\n<div data-email-sender>notice@example.com</div>\n<div data-email-display-name>Account notifications</div>\n<div data-email-reply-to>support@example.org</div>\n<div data-email-body>\n  <p>Please verify your account information. Your access will be suspended today.</p>\n  <p><a href=\"https://example.net/review?x=1&amp;y=2\">example.com</a></p>\n  <p>For details see <a href=\"https://example.org/help\">Help</a>.</p>\n  <p hidden>hidden text</p>\n  <script>throw new Error(\"fixture\");</script>\n</div>\n"
+    }
+  },
+  "analyze_email_data_normal": {
+    "function": "analyze_email_data",
+    "args": {
+      "email_data": {
+        "subject": "Team meeting",
+        "body": "Hi team, our weekly project meeting is on Thursday at 10 AM.\nPlease bring your notes.",
+        "sender": "coordinator@example.com",
+        "display_name": "Project coordinator",
+        "reply_to": null,
+        "urls": []
+      }
+    }
+  },
+  "analyze_email_data_missing_body": {
+    "function": "analyze_email_data",
+    "args": {
+      "email_data": {
+        "subject": "Team meeting",
+        "body": ""
+      }
+    }
+  },
+  "analyze_text_suspicious": {
+    "function": "analyze_text",
+    "args": {
+      "subject": "Account notification",
+      "body": "Please verify your account information. Your access will be suspended today."
+    }
+  },
+  "extract_email_data_suspicious": {
+    "function": "extract_email_data",
+    "args": {
+      "dom_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<nav>Inbox</nav>\n<h2 data-email-subject>Account notification</h2>\n<div data-email-sender>notice@example.com</div>\n<div data-email-display-name>Account notifications</div>\n<div data-email-reply-to>support@example.org</div>\n<div data-email-body>\n  <p>Please verify your account information. Your access will be suspended today.</p>\n  <p><a href=\"https://example.net/review?x=1&amp;y=2\">example.com</a></p>\n  <p>For details see <a href=\"https://example.org/help\">Help</a>.</p>\n  <p hidden>hidden text</p>\n  <script>throw new Error(\"fixture\");</script>\n</div>\n"
+    }
+  }
+}
